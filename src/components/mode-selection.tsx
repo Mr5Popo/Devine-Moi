@@ -3,15 +3,16 @@
 import { useState } from 'react'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Home, Globe } from 'lucide-react'
+import { Home, Globe, BarChart3 } from 'lucide-react'
 
 export type GameMode = 'local' | 'online'
 
 interface ModeSelectionProps {
     onModeSelect: (mode: GameMode) => void
+    onViewStats?: () => void
 }
 
-export function ModeSelection({ onModeSelect }: ModeSelectionProps) {
+export function ModeSelection({ onModeSelect, onViewStats }: ModeSelectionProps) {
     return (
         <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-purple-100 via-pink-50 to-blue-100">
             <div className="w-full max-w-4xl">
@@ -91,6 +92,21 @@ export function ModeSelection({ onModeSelect }: ModeSelectionProps) {
                         </CardContent>
                     </Card>
                 </div>
+
+                {/* Stats Button */}
+                {onViewStats && (
+                    <div className="text-center mt-6">
+                        <Button
+                            onClick={onViewStats}
+                            variant="outline"
+                            size="lg"
+                            className="gap-2"
+                        >
+                            <BarChart3 className="w-5 h-5" />
+                            📊 Voir mes statistiques
+                        </Button>
+                    </div>
+                )}
             </div>
         </div>
     )

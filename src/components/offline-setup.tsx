@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
 import { ArrowLeft, Plus, Trash2, Play } from 'lucide-react'
 import { GameConfig } from '@/types/game'
-import { gameCategories } from '@/lib/game-data'
+import { gameCategories, getCategoriesByDifficulty } from '@/lib/game-data'
 
 interface OfflineSetupProps {
     onStart: (playerNames: string[], config: GameConfig) => void
@@ -19,7 +19,11 @@ export function OfflineSetup({ onStart, onBack }: OfflineSetupProps) {
     const [playerNames, setPlayerNames] = useState<string[]>(['', ''])
     const [roundTime, setRoundTime] = useState(90)
     const [roundCount, setRoundCount] = useState(5)
-    const [selectedCategory, setSelectedCategory] = useState('celebrities')
+    const [difficulty, setDifficulty] = useState<'facile' | 'moyen' | 'difficile'>('facile')
+    const [selectedCategory, setSelectedCategory] = useState('fruits')  // Default to first facile category
+
+    // Filter categories by difficulty
+    const availableCategories = getCategoriesByDifficulty(difficulty)
 
     const handleAddPlayer = () => {
         if (playerNames.length < 6) {
@@ -167,6 +171,48 @@ export function OfflineSetup({ onStart, onBack }: OfflineSetupProps) {
                         </CardContent>
                     </Card>
 
+                    {/* Difficulty */}
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>🎯 Niveau de Difficulté</CardTitle>
+                            <CardDescription>Adapté à tous les niveaux</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="grid grid-cols-3 gap-3">
+                                <Button
+                                    variant={difficulty === 'facile' ? 'default' : 'outline'}
+                                    className={difficulty === 'facile' ? 'bg-green-600 hover:bg-green-700' : ''}
+                                    onClick={() => {
+                                        setDifficulty('facile')
+                                        setSelectedCategory('fruits')  // Reset to first category
+                                    }}
+                                >
+                                    🟢 Facile
+                                </Button>
+                                <Button
+                                    variant={difficulty === 'moyen' ? 'default' : 'outline'}
+                                    className={difficulty === 'moyen' ? 'bg-orange-600 hover:bg-orange-700' : ''}
+                                    onClick={() => {
+                                        setDifficulty('moyen')
+                                        setSelectedCategory('movies')  // Reset to first category
+                                    }}
+                                >
+                                    🟠 Moyen
+                                </Button>
+                                <Button
+                                    variant={difficulty === 'difficile' ? 'default' : 'outline'}
+                                    className={difficulty === 'difficile' ? 'bg-red-600 hover:bg-red-700' : ''}
+                                    onClick={() => {
+                                        setDifficulty('difficile')
+                                        setSelectedCategory('celebrities')  // Reset to first category
+                                    }}
+                                >
+                                    🔴 Difficile
+                                </Button>
+                            </div>
+                        </CardContent>
+                    </Card>
+
                     {/* Category */}
                     <Card>
                         <CardHeader>
@@ -174,7 +220,7 @@ export function OfflineSetup({ onStart, onBack }: OfflineSetupProps) {
                         </CardHeader>
                         <CardContent>
                             <div className="grid grid-cols-2 gap-3">
-                                {gameCategories.map((category) => (
+                                {availableCategories.map((category) => (
                                     <Button
                                         key={category.id}
                                         variant={selectedCategory === category.id ? 'default' : 'outline'}

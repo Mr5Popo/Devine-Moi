@@ -4,6 +4,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button'
 import { Player } from '@/types/game'
 import { Trophy } from 'lucide-react'
+import { useSounds } from '@/hooks/use-sounds'
 
 interface GuessSelectionModalProps {
     open: boolean

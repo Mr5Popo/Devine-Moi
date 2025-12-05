@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ModeSelection, GameMode } from '@/components/mode-selection'
 import { OfflineSetup } from '@/components/offline-setup'
 import { OfflineGameRoom } from '@/components/offline-game-room'
+import { StatsScreen } from '@/components/stats-screen'
 import { GameConfig } from '@/types/game'
 
 export default function Home() {
@@ -11,6 +12,7 @@ export default function Home() {
   const [gameStarted, setGameStarted] = useState(false)
   const [playerNames, setPlayerNames] = useState<string[]>([])
   const [gameConfig, setGameConfig] = useState<GameConfig | null>(null)
+  const [showStats, setShowStats] = useState(false)
 
   const handleModeSelect = (mode: GameMode) => {
     setGameMode(mode)
@@ -27,11 +29,17 @@ export default function Home() {
     setGameStarted(false)
     setPlayerNames([])
     setGameConfig(null)
+    setShowStats(false)
+  }
+
+  // Stats screen
+  if (showStats) {
+    return <StatsScreen onBack={() => setShowStats(false)} />
   }
 
   // Mode selection screen
   if (!gameMode) {
-    return <ModeSelection onModeSelect={handleModeSelect} />
+    return <ModeSelection onModeSelect={handleModeSelect} onViewStats={() => setShowStats(true)} />
   }
 
   // Local mode

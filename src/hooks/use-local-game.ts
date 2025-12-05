@@ -2,12 +2,12 @@
 
 import { useState, useEffect, useCallback } from 'react'
 import { Player, GameConfig } from '@/types/game'
-import { getRandomWord } from '@/lib/game-data'
+import { getRandomWord, GameWord } from '@/lib/game-data'
 
 interface LocalGameRoom {
     players: Player[]
     currentLeaderId: string | null
-    currentWord: string | null
+    currentWord: GameWord | null  // Changed to GameWord object
     roundNumber: number
     config: GameConfig
     gameState: 'waiting' | 'playing' | 'roundEnded' | 'finished'
@@ -98,7 +98,7 @@ export function useLocalGame(
         const word = getRandomWord(room.config.category)
         setRoom(prev => ({
             ...prev,
-            currentWord: word.text,  // Use .text property to get string
+            currentWord: word,  // Store full GameWord object
             gameState: 'playing'
         }))
         setTimeRemaining(config.roundTime)

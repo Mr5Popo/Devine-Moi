@@ -3,11 +3,13 @@
 import { useState } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { Eye, EyeOff, Trophy } from 'lucide-react'
+import { Eye, EyeOff, Trophy, Image as ImageIcon } from 'lucide-react'
 import { Player } from '@/types/game'
+import { GameWord } from '@/lib/game-data'
+import { useSounds } from '@/hooks/use-sounds'
 
 interface LeaderViewProps {
-    currentWord: string
+    currentWord: GameWord  // Changed to GameWord object
     timeRemaining: number
     players: Player[]
     isPaused: boolean
@@ -26,6 +28,8 @@ export function LeaderView({
     onStopRound
 }: LeaderViewProps) {
     const [showWord, setShowWord] = useState(false)
+    const [imageError, setImageError] = useState(false)
+    const { playPause, playResume, playClick } = useSounds()
 
     const formatTime = (seconds: number) => {
         const mins = Math.floor(seconds / 60)
@@ -65,11 +69,33 @@ export function LeaderView({
                     </Button>
 
                     {showWord && (
-                        <div className="mt-4 p-6 bg-purple-100 rounded-lg animate-in fade-in-50 duration-300">
-                            <p className="text-sm text-gray-600 mb-2">Le mot à faire deviner :</p>
-                            <h2 className="text-5xl font-bold text-purple-800 break-words">
-                                {currentWord}
-                            </h2>
+                        <div className="mt-4 space-y-4">
+                            {/* Image */}
+                            {currentWord.imageUrl && !imageError && (
+                                <div className="relative w-full h-48 rounded-lg overflow-hidden bg-gray-100">
+                                    <img
+                                        src={currentWord.imageUrl}
+                                        alt="Indice visuel"
+                                        className="w-full h-full object-cover"
+                                        onError={() => setImageError(true)}
+                                    />
+                                </div>
+                            )}
+
+                            {/* Fallback si pas d'image ou erreur */}
+                            {(!currentWord.imageUrl || imageError) && (
+                                <div className="w-full h-48 rounded-lg bg-gray-100 flex items-center justify-center">
+                                    <ImageIcon className="w-16 h-16 text-gray-400" />
+                                </div>
+                            )}
+
+                            {/* Mot */}
+                            <div className="p-6 bg-purple-100 rounded-lg animate-in fade-in-50 duration-300">
+                                <p className="text-sm text-gray-600 mb-2">Le mot à faire deviner :</p>
+                                <h2 className="text-5xl font-bold text-purple-800 break-words">
+                                    {currentWord.text}
+                                </h2>
+                            </div>
                         </div>
                     )}
                 </CardContent>
@@ -110,7 +136,10 @@ export function LeaderView({
                         </>
                     ) : (
                         <Button
-                            onClick={onResume}
+                            onClick={() => {
+                                onResume()
+                                playResume()
+                            }}
                             size="lg"
                             className="bg-orange-600 hover:bg-orange-700 text-white font-bold shadow-lg"
                         >

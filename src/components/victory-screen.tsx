@@ -1,11 +1,13 @@
 'use client'
 
+import { useEffect } from 'react'
 import { Card, CardContent } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Trophy, Medal, Star, Sparkles } from 'lucide-react'
 import { Player } from '@/types/game'
 import Confetti from 'react-confetti'
 import { useWindowSize } from '@/hooks/use-window-size'
+import { useSounds } from '@/hooks/use-sounds'
 
 interface VictoryScreenProps {
     players: Player[]
@@ -107,9 +109,9 @@ export function VictoryScreen({ players, onPlayAgain, onBackToMenu }: VictoryScr
                             <div
                                 key={player.id}
                                 className={`flex items-center justify-between p-4 rounded-lg transition-all hover:scale-105 ${index === 0 ? 'bg-yellow-100 border-2 border-yellow-400' :
-                                        index === 1 ? 'bg-gray-100 border-2 border-gray-400' :
-                                            index === 2 ? 'bg-orange-100 border-2 border-orange-400' :
-                                                'bg-white border border-gray-200'
+                                    index === 1 ? 'bg-gray-100 border-2 border-gray-400' :
+                                        index === 2 ? 'bg-orange-100 border-2 border-orange-400' :
+                                            'bg-white border border-gray-200'
                                     }`}
                             >
                                 <div className="flex items-center gap-4">
